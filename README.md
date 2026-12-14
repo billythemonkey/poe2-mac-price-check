@@ -144,6 +144,8 @@ python3 -m unittest test_price
 
 The tests cover parsing a rare, the advanced copy format, magic item names, uniques and the relaxed/count queries. They don't call the API.
 
+On GitHub, every pull request runs these tests and builds the app on a Mac (`.github/workflows/test.yml`). `main` only changes through pull requests, and only when that check passes.
+
 ### Change and rebuild
 
 - **Changed `price.py`?** Nothing to rebuild. The app runs the script fresh on every item.

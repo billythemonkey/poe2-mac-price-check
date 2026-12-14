@@ -1,0 +1,19 @@
+# Runs on every pull request to main: the unit tests and a build of the app.
+# Required by the "Protect main" ruleset, so a PR can only be merged when this passes.
+name: test
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: python3 -m unittest -v test_price
+      - name: Build the app
+        run: ./build.sh
